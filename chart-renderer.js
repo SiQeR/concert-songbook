@@ -40,6 +40,7 @@
       const line=lines[i],next=lines[i+1];
       if(!line.trim()){out.push('<div class="chart-blank"></div>');continue}
       if(line.trim().startsWith('!')){out.push(`<div class="chart-comment">${esc(line.trim().slice(1))}</div>`);continue}
+      if(/^\{[^{}]+\}$/.test(line.trim())){const label=line.trim().slice(1,-1);out.push(`<div class="${/Вступление|Проигрыш|Соло|Кода|Концовка|Бридж|Рифф|Переход/i.test(label)?'chart-cue':'chart-section'}">${esc(label)}</div>`);continue}
       if(cuePattern.test(line)){out.push(`<div class="chart-cue">${plain(line)}</div>`);continue}
       if(sectionPattern.test(line)){out.push(`<div class="chart-section">${esc(line.trim())}</div>`);continue}
       if(next!==undefined&&isChordOnly(line)&&next.trim()&&!tokens(next).length&&!/^[eBGDAE]\|/.test(next.trim())){out.push(pair(line,next));i++;continue}
